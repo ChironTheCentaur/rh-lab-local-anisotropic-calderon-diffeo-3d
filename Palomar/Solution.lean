@@ -295,7 +295,7 @@ private lemma hasEqualWeakH1AnisoDtN_iff {L c C : ℝ} (hL : 0 < L) (hc : 0 < c)
     rw [hHeq, hU₁v, hU₂v]
     exact hdtn g h hg hh
 
-private lemma diffeo_exists_iff {ℓ : ℝ} (hℓ : 0 < ℓ) (A B : AnisoMatR 3) :
+private lemma diffeo_exists_iff {ℓ : ℝ} (_hℓ : 0 < ℓ) (A B : AnisoMatR 3) :
     (∃ D : MathlibExt.Analysis.Scattering.CubeDiffeoPush3D.CubeDiffeo (ℓ + 1),
       (∀ x : R3, (∃ j : Fin 3, ℓ / 2 ≤ |x j|) → D.F x = x) ∧ B = D.push A) ↔
     (∃ (F G : R3 → R3), ContDiff ℝ 3 F ∧ ContDiff ℝ 3 G ∧
@@ -401,8 +401,8 @@ private lemma hasZeroSubCubeLinData_iff {L' L c C : ℝ} (hL : 0 < L) (hL'L : L'
     let H := MathlibExt.Analysis.Scattering.BoxSobolevH1DtN3D.embH1 L hL h (hh.of_le (by norm_num))
     let Ug := MathlibExt.Analysis.Scattering.BoxSobolevH1DtN3D.weakAnisoDirichletLift hL hc hAc hE G
     let Uh := MathlibExt.Analysis.Scattering.BoxSobolevH1DtN3D.weakAnisoDirichletLift hL hc hAc hE H
-    rw [MathlibExt.Analysis.Scattering.InteriorGaugeKernelSubCube3D.liftData,
-      MathlibExt.Analysis.Scattering.InteriorGaugeKernelSubCube3D.inner_subCubeData_eq
+    change ⟪Z, MathlibExt.Analysis.Scattering.InteriorGaugeKernelSubCube3D.subCubeData L' Uh Ug⟫ = 0
+    rw [MathlibExt.Analysis.Scattering.InteriorGaugeKernelSubCube3D.inner_subCubeData_eq
         (MathlibExt.Analysis.Scattering.InteriorGaugeKernelSubCube3D.memLp_liftData hL hL'L hc hA hAL hE H G)]
     exact hz g h hg hh G.1 H.1 Ug.1 Uh.1
       (isH1Jet_embH1 hL (hg.of_le (by norm_num)))
@@ -437,9 +437,11 @@ private lemma hasZeroSubCubeLinData_iff {L' L c C : ℝ} (hL : 0 < L) (hL'L : L'
     have hUhv : Uh = (MathlibExt.Analysis.Scattering.BoxSobolevH1DtN3D.weakAnisoDirichletLift hL hc hAc hE H').1 :=
       congrArg Subtype.val hUheq
     rw [hUgv, hUhv]
-    have hinner := hz g h hg hh
-    rw [MathlibExt.Analysis.Scattering.InteriorGaugeKernelSubCube3D.liftData,
-      MathlibExt.Analysis.Scattering.InteriorGaugeKernelSubCube3D.inner_subCubeData_eq
+    have hinner : ⟪Z, MathlibExt.Analysis.Scattering.InteriorGaugeKernelSubCube3D.subCubeData L'
+        (MathlibExt.Analysis.Scattering.BoxSobolevH1DtN3D.weakAnisoDirichletLift hL hc hAc hE H')
+        (MathlibExt.Analysis.Scattering.BoxSobolevH1DtN3D.weakAnisoDirichletLift hL hc hAc hE G')⟫ = 0 :=
+      hz g h hg hh
+    rw [MathlibExt.Analysis.Scattering.InteriorGaugeKernelSubCube3D.inner_subCubeData_eq
         (MathlibExt.Analysis.Scattering.InteriorGaugeKernelSubCube3D.memLp_liftData hL hL'L hc hA hAL hE H' G')] at hinner
     exact hinner
 
