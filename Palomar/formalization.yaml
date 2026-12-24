@@ -32,7 +32,7 @@ sources:
   - Gunther Uhlmann
   type: paper
   location: International Mathematics Research Notices (2018); doi:10.1093/imrn/rny234
-  relationship: extends
+  relationship: adapts
   author_endorsement: n/a
   note: Establishes the full L^2(Q_{L'}) symmetric linearized weak-DtN gauge kernel characterization at smooth isotropic backgrounds and genuinely non-scalar diffeomorphic push-forwards, together with a skew-symmetric counterexample showing that the symmetry condition is necessary.
 completeness:
