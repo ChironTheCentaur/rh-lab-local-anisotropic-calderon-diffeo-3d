@@ -226,9 +226,11 @@ private lemma mem_H10Box3_iff {L : ℝ} (hL : 0 < L) (U : H1Ambient L) :
     · rintro ⟨W, ⟨e, he, hb, rfl⟩, rfl⟩
       exact ⟨e, he, hb, isH1Jet_embH1 hL (he.of_le (by norm_num))⟩
   have hcl_eq := congrArg closure hset
-  exact (by rw [hcl_eq]; exact mem_closure_ext_h10Pre_iff hL U' :
-    U' ∈ closure ({ V : MathlibExt.Analysis.Scattering.BoxSobolevH1DtN3D.H1Ambient L |
-      ∃ (e : R3 → ℝ), ContDiff ℝ 2 e ∧ VanishesBoxBdryR L e ∧ IsH1Jet L e V }) ↔ _)
+  have hmem : U ∈ H10Box3 L ↔
+      U' ∈ closure (Subtype.val '' (MathlibExt.Analysis.Scattering.BoxSobolevH1DtN3D.h10Pre L hL :
+        Set (MathlibExt.Analysis.Scattering.BoxSobolevH1DtN3D.H1Box3 L))) :=
+    Iff.of_eq (congrArg (U' ∈ ·) hcl_eq)
+  exact hmem.trans (mem_closure_ext_h10Pre_iff hL U')
 
 private lemma isWeakH1AnisoHarmonic_iff {L : ℝ} (hL : 0 < L) (A : AnisoMatR 3) (U : H1Ambient L) :
     IsWeakH1AnisoHarmonic L A U ↔
@@ -443,12 +445,11 @@ theorem linearized_aniso_calderon_nonscalar_pushforward_kernel_3D
       (γ := fun _ => 1) (c := 1) (C := 1) (KA := 0) hL hL' hL'L one_pos contDiff_const
       (fun _ => one_pos) (by simpa using MathlibExt.Analysis.Scattering.InteriorGaugeKernelSubCube3D.isAnisoElliptic_one')
       (fun _ _ => LipschitzWith.const _)
-  obtain ⟨KA', hAL'⟩ := D.exists_lipschitz_push (A := fun _ => (1 : Matrix (Fin 3) (Fin 3) ℝ))
+  obtain ⟨KA', hAL'⟩ := D.exists_lipschitz_push
+    (A := fun _ : R3 => ((1 : ℝ) ^ 2) • (1 : Matrix (Fin 3) (Fin 3) ℝ))
     (fun _ _ => contDiff_const) (fun _ _ => LipschitzWith.const _)
-  have h1eq : (fun x : R3 => ((1 : ℝ) ^ 2) • (1 : Matrix (Fin 3) (Fin 3) ℝ)) = fun _ => 1 := by
-    funext x; simp
-  rw [h1eq] at hA' hE' hns hker
-  refine ⟨D.push (fun _ => 1), c', C', hc', hA', hE', hns, fun Z hsym => ?_⟩
+  refine ⟨D.push (fun _ : R3 => ((1 : ℝ) ^ 2) • (1 : Matrix (Fin 3) (Fin 3) ℝ)),
+    c', C', hc', hA', hE', hns, fun Z hsym => ?_⟩
   rw [hasZeroSubCubeLinData_iff hL hL'L hc' hA' hAL' hE', gaugeClosureSet_eq]
   refine hker Z ?_
   filter_upwards [hsym] with x hx
@@ -464,9 +465,8 @@ theorem linearized_aniso_calderon_nonsymmetric_counterexample_3D
   obtain ⟨Z, hdata, hnot⟩ :=
     MathlibExt.Analysis.Scattering.SubCubeSolenoidalCounterexample3D.exists_kernel_not_mem_gaugeClosure
       hL hL' hL'L hc hA hAL hE
-  refine ⟨Z, (hasZeroSubCubeLinData_iff hL hL'L hc hA hAL hE Z).mpr hdata, ?_⟩
-  rw [gaugeClosureSet_eq]
-  exact hnot
+  exact ⟨Z, (hasZeroSubCubeLinData_iff hL hL'L hc hA hAL hE Z).mpr hdata,
+    fun hmem => hnot (by rwa [gaugeClosureSet_eq] at hmem)⟩
 
 end LocalAnisotropicCalderonDiffeo3DChallenge
 end

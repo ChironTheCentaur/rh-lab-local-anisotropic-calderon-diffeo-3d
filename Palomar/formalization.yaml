@@ -23,7 +23,7 @@ sources:
   - Gunther Uhlmann
   type: paper
   location: Communications on Pure and Applied Mathematics 42 (1989), no. 8, 1097-1112; doi:10.1002/cpa.3160420804
-  relationship: extends
+  relationship: adapts
   author_endorsement: n/a
   note: Lee and Uhlmann (1989) formulated the anisotropic Calderon uniqueness problem up to boundary-fixing diffeomorphisms and resolved the real-analytic case. This formalization proves nonlinear local uniqueness up to a boundary-fixing C^3 diffeomorphism near every smooth (non-analytic) positive isotropic conductivity gamma^2 * I on cubes Q_l in R^3 for C^18-small perturbations, without real-analyticity.
 - title: The Linearized Calderon Problem in Transversally Anisotropic Geometries
