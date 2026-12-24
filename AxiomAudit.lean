@@ -1,0 +1,12 @@
+/-
+Copyright 2026 Skyler Niedzielski.
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+-/
+module
+
+public import Palomar.Solution
+
+#print axioms LocalAnisotropicCalderonDiffeo3DChallenge.local_anisotropic_calderon_uniqueness_near_isotropic_3D_H1
+#print axioms LocalAnisotropicCalderonDiffeo3DChallenge.local_anisotropic_calderon_uniqueness_near_one_3D_H1
+#print axioms LocalAnisotropicCalderonDiffeo3DChallenge.linearized_aniso_calderon_nonscalar_pushforward_kernel_3D
+#print axioms LocalAnisotropicCalderonDiffeo3DChallenge.linearized_aniso_calderon_nonsymmetric_counterexample_3D

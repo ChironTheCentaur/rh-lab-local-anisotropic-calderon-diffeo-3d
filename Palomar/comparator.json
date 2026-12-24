@@ -1,0 +1,48 @@
+{
+  "challenge_module": "Palomar.Challenge",
+  "solution_module": "Palomar.Solution",
+  "theorem_names": [
+    "LocalAnisotropicCalderonDiffeo3DChallenge.local_anisotropic_calderon_uniqueness_near_isotropic_3D_H1",
+    "LocalAnisotropicCalderonDiffeo3DChallenge.local_anisotropic_calderon_uniqueness_near_one_3D_H1",
+    "LocalAnisotropicCalderonDiffeo3DChallenge.linearized_aniso_calderon_nonscalar_pushforward_kernel_3D",
+    "LocalAnisotropicCalderonDiffeo3DChallenge.linearized_aniso_calderon_nonsymmetric_counterexample_3D"
+  ],
+  "definition_names": [
+    "LocalAnisotropicCalderonDiffeo3DChallenge.Rd",
+    "LocalAnisotropicCalderonDiffeo3DChallenge.R3",
+    "LocalAnisotropicCalderonDiffeo3DChallenge.b3",
+    "LocalAnisotropicCalderonDiffeo3DChallenge.AnisoMatR",
+    "LocalAnisotropicCalderonDiffeo3DChallenge.boxCoordEquiv",
+    "LocalAnisotropicCalderonDiffeo3DChallenge.boxCube",
+    "LocalAnisotropicCalderonDiffeo3DChallenge.boxPoint",
+    "LocalAnisotropicCalderonDiffeo3DChallenge.boxSetND",
+    "LocalAnisotropicCalderonDiffeo3DChallenge.gradVec",
+    "LocalAnisotropicCalderonDiffeo3DChallenge.VanishesBoxBdryR",
+    "LocalAnisotropicCalderonDiffeo3DChallenge.\u03bcBox3",
+    "LocalAnisotropicCalderonDiffeo3DChallenge.H1Ambient",
+    "LocalAnisotropicCalderonDiffeo3DChallenge.jet4",
+    "LocalAnisotropicCalderonDiffeo3DChallenge.IsH1Jet",
+    "LocalAnisotropicCalderonDiffeo3DChallenge.H1Box3",
+    "LocalAnisotropicCalderonDiffeo3DChallenge.H10Box3",
+    "LocalAnisotropicCalderonDiffeo3DChallenge.h1AnisoBilin",
+    "LocalAnisotropicCalderonDiffeo3DChallenge.IsWeakH1AnisoHarmonic",
+    "LocalAnisotropicCalderonDiffeo3DChallenge.HasEqualWeakH1AnisoDtN",
+    "LocalAnisotropicCalderonDiffeo3DChallenge.IsAnisoElliptic",
+    "LocalAnisotropicCalderonDiffeo3DChallenge.sqIsoMat3",
+    "LocalAnisotropicCalderonDiffeo3DChallenge.MSmall",
+    "LocalAnisotropicCalderonDiffeo3DChallenge.clmToMat",
+    "LocalAnisotropicCalderonDiffeo3DChallenge.pushforwardMatAt",
+    "LocalAnisotropicCalderonDiffeo3DChallenge.diffeoPush",
+    "LocalAnisotropicCalderonDiffeo3DChallenge.E9",
+    "LocalAnisotropicCalderonDiffeo3DChallenge.L2M",
+    "LocalAnisotropicCalderonDiffeo3DChallenge.gaugeDir",
+    "LocalAnisotropicCalderonDiffeo3DChallenge.gaugeClosureSet",
+    "LocalAnisotropicCalderonDiffeo3DChallenge.HasZeroSubCubeLinData"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

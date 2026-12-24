@@ -1,0 +1,19 @@
+{
+  "title": "Local Nonlinear Anisotropic 3D Calderon Uniqueness up to Diffeomorphism and Linearized Gauge Kernel (Lean 4.36.0)",
+  "upload_type": "software",
+  "description": "Standalone Lean 4.36.0 + Mathlib formalization proving local nonlinear anisotropic 3D Calderon uniqueness up to boundary-fixing C^3 diffeomorphism near every smooth positive isotropic conductivity on cubes, plus non-scalar push-forward linearized gauge kernel characterization and a non-symmetric counterexample.",
+  "creators": [
+    {
+      "name": "Niedzielski, Skyler"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "anisotropic Calderon problem",
+    "diffeomorphism invariance",
+    "inverse problems",
+    "linearized gauge kernel"
+  ]
+}

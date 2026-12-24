@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Local Nonlinear Anisotropic 3D Calderon Uniqueness up to Diffeomorphism and Linearized Gauge Kernel
+  description: 'Standalone Lean 4 (v4.36.0) + Mathlib formalization proving: (1) nonlinear local uniqueness up to boundary-fixing C^3 diffeomorphism for the 3D anisotropic Calderon problem near every smooth positive elliptic Lipschitz isotropic conductivity gamma^2 * I on every cube Q_l (for C^18-small perturbations P vanishing outside Q_l); (2) the specialization near the Euclidean background A_0 = I; (3) unconditional existence of a non-scalar diffeomorphic push-forward background A_0 (A_0(0) not a scalar multiple of I) on Q_{L''} subset Q_L whose symmetric linearized weak DtN kernel equals the L^2-closure of compactly supported C^2 gauge directions; and (4) a counterexample showing that without the a.e. symmetry hypothesis, non-symmetric perturbations with vanishing linearized DtN data exist outside the gauge closure for every C^1 Lipschitz elliptic background.'
+  authors:
+  - Skyler Niedzielski
+  license: Apache-2.0
+  responsible_maintainers:
+  - Skyler Niedzielski
+classification:
+  arxiv:
+  - math.AP
+  - math.DG
+  msc2020:
+  - 35R30
+  - 35J15
+  - 58J32
+sources:
+- title: Determining anisotropic real-analytic conductivities by boundary measurements
+  authors:
+  - John M. Lee
+  - Gunther Uhlmann
+  type: paper
+  location: Communications on Pure and Applied Mathematics 42 (1989), no. 8, 1097-1112; doi:10.1002/cpa.3160420804
+  relationship: extends
+  author_endorsement: n/a
+  note: Lee and Uhlmann (1989) formulated the anisotropic Calderon uniqueness problem up to boundary-fixing diffeomorphisms and resolved the real-analytic case. This formalization proves nonlinear local uniqueness up to a boundary-fixing C^3 diffeomorphism near every smooth (non-analytic) positive isotropic conductivity gamma^2 * I on cubes Q_l in R^3 for C^18-small perturbations, without real-analyticity.
+- title: The Linearized Calderon Problem in Transversally Anisotropic Geometries
+  authors:
+  - Katsiaryna Krupchyk
+  - Gunther Uhlmann
+  type: paper
+  location: International Mathematics Research Notices (2018); doi:10.1093/imrn/rny234
+  relationship: extends
+  author_endorsement: n/a
+  note: Establishes the full L^2(Q_{L'}) symmetric linearized weak-DtN gauge kernel characterization at smooth isotropic backgrounds and genuinely non-scalar diffeomorphic push-forwards, together with a skew-symmetric counterexample showing that the symmetry condition is necessary.
+completeness:
+  scope: complete
+  note: All 4 comparator theorems in Palomar/Solution.lean compile with zero sorry, zero native_decide, and strictly standard Lean axioms (propext, Classical.choice, Quot.sound).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude Opus
+    - Gemini
+    framework: Antigravity agentic Lean 4 workflow
+    tool_setup: Human-directed AI proof-engineering workflow using Lean 4.36.0 and Mathlib v4.36.0.
+    cost:
+      wall_time: not tracked
+      spend_usd: subscription-based
+      hardware: cloud Linux VM
+    prompting_notes: Formalized harmonic coordinate normal form, Fourier gauge bootstrap and vanishing estimates for local nonlinear anisotropic Calderon uniqueness near smooth isotropic conductivities, plus sub-cube L^2 linearized gauge kernel characterization and non-symmetric counterexample.
+  spend_usd: subscription-based
+  notes: Directed and maintained by Skyler Niedzielski using AI coding agents.
+fidelity:
+  divergences: None between Palomar.Challenge and Palomar.Solution. All statements use Mathlib-only weak H^1(Q_L) Sobolev spaces, Tartar matrix push-forwards, and L^2(Q_{L'})^9 linearized pairings.
+review:
+  status: self-assessed
+  reviewers:
+  - Skyler Niedzielski
+  notes: Verified from scratch under Lean 4.36.0 / Mathlib v4.36.0 with zero sorry and strictly standard axioms.
+alignment:
+  namespace: LocalAnisotropicCalderonDiffeo3DChallenge
+  statements:
+  - source: Local nonlinear anisotropic 3D Calderon uniqueness up to C^3 diffeomorphism near every smooth isotropic conductivity
+    lean: LocalAnisotropicCalderonDiffeo3DChallenge.local_anisotropic_calderon_uniqueness_near_isotropic_3D_H1
+    module: Palomar.Solution
+    status: proved
+    note: Bridges Mathlib-only weak H^1 DtN and C^3 diffeomorphism push-forward to IsotropicAnyCube3D.local_uniqueness_any_cube.
+  - source: Local nonlinear anisotropic 3D Calderon uniqueness up to C^3 diffeomorphism near A_0 = I
+    lean: LocalAnisotropicCalderonDiffeo3DChallenge.local_anisotropic_calderon_uniqueness_near_one_3D_H1
+    module: Palomar.Solution
+    status: proved
+    note: Bridges to NearConstantLocalUniqueness3D.local_uniqueness.
+  - source: Linearized anisotropic Calderon gauge kernel characterization at a non-scalar push-forward background
+    lean: LocalAnisotropicCalderonDiffeo3DChallenge.linearized_aniso_calderon_nonscalar_pushforward_kernel_3D
+    module: Palomar.Solution
+    status: proved
+    note: Bridges to PushedIsotropicInjective3D.exists_nonscalar_push.
+  - source: Non-symmetric counterexample outside the linearized gauge closure
+    lean: LocalAnisotropicCalderonDiffeo3DChallenge.linearized_aniso_calderon_nonsymmetric_counterexample_3D
+    module: Palomar.Solution
+    status: proved
+    note: Bridges to SubCubeSolenoidalCounterexample3D.exists_kernel_not_mem_gaugeClosure.
+acknowledgements: Built on Lean 4 (v4.36.0) and Mathlib (v4.36.0); includes upstream Apache-2.0 helper modules from facebookresearch/atlas-lean (see NOTICE and LICENSE.atlas).
+related_formalizations: []
