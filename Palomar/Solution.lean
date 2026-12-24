@@ -313,7 +313,7 @@ private lemma diffeo_exists_iff {ℓ : ℝ} (hℓ : 0 < ℓ) (A B : AnisoMatR 3)
       inside := fun x hx i => by
         have hi := hx i
         rw [Set.mem_Icc] at hi
-        have habs : |x i| ≤ ℓ / 2 := abs_le.mpr hi
+        have habs : |x i| ≤ ℓ / 2 := abs_le.mpr ⟨by linarith [hi.1], hi.2⟩
         linarith
       fix := fun x hx => by
         apply hfix x
@@ -362,9 +362,10 @@ theorem local_anisotropic_calderon_uniqueness_near_one_3D_H1 {L : ℝ} (hL : 0 <
   rw [hasEqualWeakH1AnisoDtN_iff hL hc hPc h1c hE hE1, ← diffeo_exists_iff hL]
   exact H c C hc P hPc h1c hE hE1 hP hs
 
-private lemma gaugeClosureSet_eq (L : ℝ) (A₀ : AnisoMatR 3) :
-    gaugeClosureSet L A₀ = (MathlibExt.Analysis.Scattering.LinearizedGaugeWeakSplit3D.gaugeClosure L A₀ : Set (L2M L)) := by
-  have hset : ({ g : L2M L |
+private lemma mem_gaugeClosureSet_iff (L : ℝ) (A₀ : AnisoMatR 3) (Z : L2M L) :
+    Z ∈ gaugeClosureSet L A₀ ↔
+      Z ∈ MathlibExt.Analysis.Scattering.LinearizedGaugeWeakSplit3D.gaugeClosure L A₀ := by
+  have hset : ({ g : MathlibExt.Analysis.Scattering.LinearizedGaugeWeakSplit3D.L2M L |
       ∃ (V : R3 → R3) (K : Set R3), ContDiff ℝ 2 V ∧ IsCompact K ∧
         (∀ x ∈ K, ∀ i : Fin 3, |x i| < L / 2) ∧ (∀ x, x ∉ K → V x = 0) ∧
         (g : R3 → E9) =ᵐ[μBox3 L] fun x => WithLp.toLp 2 (fun p : Fin 3 × Fin 3 => gaugeDir V A₀ x p.1 p.2) }) =
@@ -375,8 +376,16 @@ private lemma gaugeClosureSet_eq (L : ℝ) (A₀ : AnisoMatR 3) :
       exact ⟨V, K, ⟨hV, hK, hin, hvan⟩, hae⟩
     · rintro ⟨V, K, hF, hae⟩
       exact ⟨V, K, hF.smooth, hF.compact, hF.inside, hF.vanish, hae⟩
-  unfold gaugeClosureSet MathlibExt.Analysis.Scattering.LinearizedGaugeWeakSplit3D.gaugeClosure
-  rw [hset]
+  have hcl : closure (Submodule.span ℝ ({ g : MathlibExt.Analysis.Scattering.LinearizedGaugeWeakSplit3D.L2M L |
+      ∃ (V : R3 → R3) (K : Set R3), ContDiff ℝ 2 V ∧ IsCompact K ∧
+        (∀ x ∈ K, ∀ i : Fin 3, |x i| < L / 2) ∧ (∀ x, x ∉ K → V x = 0) ∧
+        (g : R3 → E9) =ᵐ[μBox3 L] fun x => WithLp.toLp 2 (fun p : Fin 3 × Fin 3 => gaugeDir V A₀ x p.1 p.2) }) :
+        Set (MathlibExt.Analysis.Scattering.LinearizedGaugeWeakSplit3D.L2M L)) =
+      (MathlibExt.Analysis.Scattering.LinearizedGaugeWeakSplit3D.gaugeClosure L A₀ :
+        Set (MathlibExt.Analysis.Scattering.LinearizedGaugeWeakSplit3D.L2M L)) := by
+    rw [hset]
+    rfl
+  exact Iff.of_eq (congrArg (Z ∈ ·) hcl)
 
 private lemma hasZeroSubCubeLinData_iff {L' L c C : ℝ} (hL : 0 < L) (hL'L : L' < L) (hc : 0 < c)
     {A₀ : AnisoMatR 3} (hA : ∀ i j, ContDiff ℝ 1 fun x => A₀ x i j)
@@ -384,7 +393,7 @@ private lemma hasZeroSubCubeLinData_iff {L' L c C : ℝ} (hL : 0 < L) (hL'L : L'
     (hE : IsAnisoElliptic c C A₀) (Z : L2M L') :
     HasZeroSubCubeLinData L' L A₀ Z ↔
       ∀ (g h : R3 → ℝ) (hg : ContDiff ℝ 2 g) (hh : ContDiff ℝ 2 h),
-        ⟪Z, MathlibExt.Analysis.Scattering.InteriorGaugeKernelSubCube3D.liftData L' hL hc hA hE hg hh⟫_ℝ = 0 := by
+        ⟪Z, MathlibExt.Analysis.Scattering.InteriorGaugeKernelSubCube3D.liftData L' hL hc hA hE hg hh⟫ = 0 := by
   have hAc : ∀ i j : Fin 3, Continuous fun x => A₀ x i j := fun i j => (hA i j).continuous
   constructor
   · intro hz g h hg hh
@@ -450,7 +459,7 @@ theorem linearized_aniso_calderon_nonscalar_pushforward_kernel_3D
     (fun _ _ => contDiff_const) (fun _ _ => LipschitzWith.const _)
   refine ⟨D.push (fun _ : R3 => ((1 : ℝ) ^ 2) • (1 : Matrix (Fin 3) (Fin 3) ℝ)),
     c', C', hc', hA', hE', hns, fun Z hsym => ?_⟩
-  rw [hasZeroSubCubeLinData_iff hL hL'L hc' hA' hAL' hE', gaugeClosureSet_eq]
+  rw [hasZeroSubCubeLinData_iff hL hL'L hc' hA' hAL' hE', mem_gaugeClosureSet_iff]
   refine hker Z ?_
   filter_upwards [hsym] with x hx
   ext i j
@@ -466,7 +475,7 @@ theorem linearized_aniso_calderon_nonsymmetric_counterexample_3D
     MathlibExt.Analysis.Scattering.SubCubeSolenoidalCounterexample3D.exists_kernel_not_mem_gaugeClosure
       hL hL' hL'L hc hA hAL hE
   exact ⟨Z, (hasZeroSubCubeLinData_iff hL hL'L hc hA hAL hE Z).mpr hdata,
-    fun hmem => hnot (by rwa [gaugeClosureSet_eq] at hmem)⟩
+    fun hmem => hnot ((mem_gaugeClosureSet_iff L' A₀ Z).mp hmem)⟩
 
 end LocalAnisotropicCalderonDiffeo3DChallenge
 end
