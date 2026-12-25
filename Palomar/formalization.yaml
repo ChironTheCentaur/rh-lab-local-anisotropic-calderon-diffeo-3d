@@ -28,10 +28,13 @@ sources:
   note: Lee and Uhlmann (1989) formulated the anisotropic Calderon uniqueness problem up to boundary-fixing diffeomorphisms and resolved the real-analytic case. This formalization proves nonlinear local uniqueness up to a boundary-fixing C^3 diffeomorphism near every smooth (non-analytic) positive isotropic conductivity gamma^2 * I on cubes Q_l in R^3 for C^18-small perturbations, without real-analyticity.
 - title: The Linearized Calderon Problem in Transversally Anisotropic Geometries
   authors:
-  - Katsiaryna Krupchyk
-  - Gunther Uhlmann
+  - David Dos Santos Ferreira
+  - Yaroslav Kurylev
+  - Matti Lassas
+  - Tony Liimatainen
+  - Mikko Salo
   type: paper
-  location: International Mathematics Research Notices (2018); doi:10.1093/imrn/rny234
+  location: International Mathematics Research Notices 2020, no. 22, 8729-8765; doi:10.1093/imrn/rny234
   relationship: adapts
   author_endorsement: n/a
   note: Establishes the full L^2(Q_{L'}) symmetric linearized weak-DtN gauge kernel characterization at smooth isotropic backgrounds and genuinely non-scalar diffeomorphic push-forwards, together with a skew-symmetric counterexample showing that the symmetry condition is necessary.
